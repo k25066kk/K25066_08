@@ -47,22 +47,26 @@ def janken_play():
         cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
+    message_color = "black"
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                message_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                message_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                message_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -73,7 +77,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           message_color=message_color)
 
 
 if __name__ == '__main__':

@@ -113,3 +113,11 @@ figure figcaption {
 main h2 {
     text-align: center;
 }
+
+.red {
+    color: red;
+}
+
+.black {
+    color: black;
+}
