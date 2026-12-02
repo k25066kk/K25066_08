@@ -1,0 +1,160 @@
+/* ページ全体 */
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Helvetica Neue", sans-serif;
+    color: #49365e;
+
+    background: linear-gradient(135deg,
+            #d9c5ff,
+            #f8d9f0);
+}
+
+/* メインコンテナ */
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: white;
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px rgba(70, 40, 100, 0.15);
+}
+
+/* アイコン */
+.icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+/* タイトル */
+h1 {
+    color: #7651a8;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 35px;
+}
+
+/* 入力欄 */
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    box-sizing: border-box;
+
+    border: 1px solid #d8c8e8;
+    border-radius: 10px;
+
+    font-size: 16px;
+    background: #fcfaff;
+}
+
+input:focus {
+    outline: none;
+    border-color: #a77be0;
+    box-shadow: 0 0 5px rgba(167, 123, 224, 0.4);
+}
+
+/* 占うボタン */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(90deg,
+            #a77be0,
+            #e49acb);
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+/* 占い結果 */
+.result-name {
+    margin-top: 25px;
+    color: #888;
+}
+
+.rank {
+    margin: 25px 0 5px;
+
+    font-size: 90px;
+    font-weight: bold;
+    color: #a77be0;
+}
+
+.rank span {
+    font-size: 20px;
+}
+
+.rank-label {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e49acb;
+}
+
+/* 結果メッセージ */
+.message {
+    margin: 25px 0;
+    padding: 20px;
+
+    border-radius: 15px;
+    background: #f8f0ff;
+
+    line-height: 1.8;
+}
+
+/* 戻るボタン */
+.back-button {
+    display: block;
+    padding: 14px;
+
+    border-radius: 30px;
+    background: #a77be0;
+
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    opacity: 0.8;
+}
