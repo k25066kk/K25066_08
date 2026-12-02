@@ -28,28 +28,45 @@ def janken_play():
     # <input type="radio" id="hand_rock" value="rock" name="hand">
     # <input type="radio" id="hand_scissor" value="scissor" name="hand">
     # <input type="radio" id="hand_paper" value="paper" name="hand">
+    
     hand = request.form.get("hand", None)
-
+    is_settai = request.form.get("is_settai")
     # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    if is_settai == "on":
+        if hand is None:
+            hand = "rock"
+        
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
+    message_color = "black"
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                message_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                message_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                message_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -60,7 +77,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           message_color=message_color)
 
 
 if __name__ == '__main__':
