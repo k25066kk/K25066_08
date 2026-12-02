@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>占い結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+
+<body>
+    <main class="container result-container">
+        <div class="icon">🌟</div>
+        <h1>占い結果</h1>
+        <p class="result-name">
+            {{ name }} さんの今日の運勢
+        </p>
+        <div class="rank">
+            {{ rank }}<span> / 5</span>
+        </div>
+        <p class="rank-label">
+            {% if rank == 1 %}
+            大吉
+            {% elif rank == 2 %}
+            吉
+            {% elif rank == 3 %}
+            中吉
+            {% elif rank == 4 %}
+            小吉
+            {% else %}
+            最高運勢
+            {% endif %}
+        </p>
+        <div class="message">
+            {{ message }}
+        </div>
+        <a href="/uranai" class="back-button">
+            もう一度占う
+        </a>
+    </main>
+</body>
+
+</html>
